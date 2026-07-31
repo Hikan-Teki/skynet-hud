@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self' data:;" />
+  <title>S.K.Y.N.E.T</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/panels.css" />
+</head>
+<body>
+  <!-- ══════════════════════════════════ boot sequence ══════════════════════ -->
+  <div id="boot" class="boot hit">
+    <div class="boot__crt">
+      <div class="boot__mark">
+        <canvas id="boot-logo" width="220" height="180"></canvas>
+        <div class="boot__wordmark">
+          <span class="boot__cyber">CYBERDYNE</span>
+          <span class="boot__sys">SYSTEMS</span>
+        </div>
+      </div>
+      <pre id="boot-log" class="boot__log"></pre>
+      <div class="boot__bar"><i id="boot-bar-fill"></i></div>
+      <div class="boot__hint">CLICK OR PRESS ANY KEY TO SKIP</div>
+    </div>
+    <div class="boot__scan"></div>
+  </div>
+
+  <!-- ══════════════════════════════════ hud ════════════════════════════════ -->
+  <main id="hud" class="hud">
+
+    <!-- ─────────────────────────────── core / hero ───────────────────────── -->
+    <section class="widget hit core" id="w-core" data-widget="core">
+      <div class="core__frame">
+        <canvas class="core__logo" id="core-logo" width="150" height="130"></canvas>
+
+        <div class="core__id">
+          <div class="core__title">
+            <span>S</span>.<span>K</span>.<span>Y</span>.<span>N</span>.<span>E</span>.<span>T</span>
+          </div>
+          <div class="core__sub">CYBERDYNE SYSTEMS <b id="core-version">V2.1.6</b></div>
+          <div class="core__clock" id="core-clock">00:00:00</div>
+          <div class="core__date" id="core-date">—</div>
+        </div>
+
+        <div class="core__status">
+          <div class="core__defcon">
+            <span class="lbl">THREAT</span>
+            <span class="val" id="core-threat">NOMINAL</span>
+          </div>
+          <div class="core__meter"><i id="core-threat-bar"></i></div>
+          <div class="core__ticker" id="core-ticker">SYSTEM ONLINE</div>
+        </div>
+      </div>
+
+      <nav class="dock" id="dock">
+        <button class="dock__btn" data-toggle="telemetry" title="System telemetry">TLM</button>
+        <button class="dock__btn" data-toggle="threat" title="Global threat map">MAP</button>
+        <button class="dock__btn" data-toggle="shell" title="Command terminal">CMD</button>
+        <button class="dock__btn" data-toggle="log" title="Activity log">LOG</button>
+        <span class="dock__sep"></span>
+        <button class="dock__btn" data-act="alert" title="Red alert">ALT</button>
+        <button class="dock__btn" data-act="audio" title="Audio on/off">SND</button>
+        <button class="dock__btn" data-act="ontop" title="Always on top">TOP</button>
+        <button class="dock__btn dock__btn--danger" data-act="quit" title="Terminate SKYNET">PWR</button>
+      </nav>
+    </section>
+
+    <!-- ─────────────────────────────── telemetry ─────────────────────────── -->
+    <section class="widget hit panel" id="w-telemetry" data-widget="telemetry" style="width:352px">
+      <header class="panel__bar" data-drag>
+        <span class="panel__glyph"></span>
+        <h2 class="panel__title">SYSTEM TELEMETRY</h2>
+        <button class="panel__close" data-close>✕</button>
+      </header>
+      <div class="panel__body">
+        <div class="gauges">
+          <div class="gauge">
+            <canvas id="gauge-cpu" width="128" height="128"></canvas>
+            <div class="gauge__cap">CPU</div>
+          </div>
+          <div class="gauge">
+            <canvas id="gauge-mem" width="128" height="128"></canvas>
+            <div class="gauge__cap">MEMORY</div>
+          </div>
+        </div>
+
+        <div class="readout" id="tlm-readout">
+          <div><span>HOST</span><b id="tlm-host">—</b></div>
+          <div><span>CORES</span><b id="tlm-cores">—</b></div>
+          <div><span>PROC</span><b id="tlm-procs">—</b></div>
+          <div><span>UPTIME</span><b id="tlm-uptime">—</b></div>
+        </div>
+
+        <div class="section-label">STORAGE</div>
+        <div class="disks" id="tlm-disks"></div>
+
+        <div class="section-label">NETWORK</div>
+        <div class="net">
+          <canvas id="net-graph" width="320" height="56"></canvas>
+          <div class="net__rates">
+            <span class="net__dn">▼ <b id="net-rx">0 B/s</b></span>
+            <span class="net__up">▲ <b id="net-tx">0 B/s</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── threat map ────────────────────────── -->
+    <section class="widget hit panel" id="w-threat" data-widget="threat" style="width:520px">
+      <header class="panel__bar" data-drag>
+        <span class="panel__glyph"></span>
+        <h2 class="panel__title">GLOBAL THREAT ASSESSMENT</h2>
+        <button class="panel__close" data-close>✕</button>
+      </header>
+      <div class="panel__body panel__body--map">
+        <canvas id="globe" width="1004" height="700"></canvas>
+        <div class="map__hud">
+          <div class="map__stat"><span>DEFCON</span><b id="map-defcon">5</b></div>
+          <div class="map__stat"><span>NODES</span><b id="map-nodes">0</b></div>
+          <div class="map__stat"><span>SWEEP</span><b id="map-sweep">0.0°</b></div>
+        </div>
+        <ul class="map__targets" id="map-targets"></ul>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── terminal ──────────────────────────── -->
+    <section class="widget hit panel" id="w-shell" data-widget="shell" style="width:600px">
+      <header class="panel__bar" data-drag>
+        <span class="panel__glyph"></span>
+        <h2 class="panel__title">COMMAND PROMPT</h2>
+        <button class="panel__close" data-close>✕</button>
+      </header>
+      <div class="panel__body panel__body--term">
+        <div class="term__out" id="term-out"></div>
+        <div class="term__in">
+          <span class="term__prompt" id="term-prompt">[SKYNET@CYBERDYNE ~] $</span>
+          <input id="term-input" class="term__input" spellcheck="false" autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── activity log ──────────────────────── -->
+    <section class="widget hit panel" id="w-log" data-widget="log" style="width:396px">
+      <header class="panel__bar" data-drag>
+        <span class="panel__glyph"></span>
+        <h2 class="panel__title">ACTIVITY LOG</h2>
+        <button class="panel__close" data-close>✕</button>
+      </header>
+      <div class="panel__body panel__body--log">
+        <ul class="log" id="log-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="alert-flash" id="alert-flash"></div>
+
+  <script src="data/world.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/logo.js"></script>
+  <script src="js/drag.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/telemetry.js"></script>
+  <script src="js/threatmap.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

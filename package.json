@@ -1,0 +1,70 @@
+{
+  "name": "skynet-hud",
+  "productName": "SKYNET",
+  "version": "2.1.6",
+  "description": "A SKYNET / Cyberdyne Systems desktop HUD overlay for Windows — real system telemetry wrapped in a Terminator-era CRT interface",
+  "main": "src/main/main.js",
+  "author": "Anıl Görkem Fırat",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/Hikan-Teki/skynet-hud",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hikan-Teki/skynet-hud.git"
+  },
+  "keywords": [
+    "electron",
+    "desktop-widget",
+    "overlay",
+    "hud",
+    "skynet",
+    "terminator",
+    "cyberdyne",
+    "system-monitor",
+    "crt",
+    "rainmeter-alternative"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "assets": "node tools/build-assets.js",
+    "prepare": "node tools/build-assets.js",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "build": {
+    "appId": "com.cyberdyne.skynet.hud",
+    "productName": "SKYNET",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SKYNET-v${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/orbitron": "^5.3.0",
+    "@fontsource/share-tech-mono": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
